@@ -128,8 +128,9 @@
       cursor: pointer;
     }
 
-    .submit:active {
-      transform: scale(.98);
+    .submit:disabled {
+      opacity: .6;
+      cursor: wait;
     }
 
     .footer {
@@ -160,7 +161,7 @@
           قيّم تجربتك معنا
         </div>
 
-        <div class="stars" id="stars">
+        <div class="stars">
           <button type="button" class="star" data-value="1" aria-label="نجمة واحدة">★</button>
           <button type="button" class="star" data-value="2" aria-label="نجمتان">★</button>
           <button type="button" class="star" data-value="3" aria-label="ثلاث نجوم">★</button>
@@ -210,13 +211,16 @@
   </main>
 
   <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxntq7w9U0qvtjB-QGCjUjxV5Afea7Ig8nIizkiveoYhZEJwqJAIRzU4meS9rBW9uBjxQ/exec";
+
     const stars = document.querySelectorAll(".star");
     const ratingInput = document.getElementById("rating");
+    const reviewForm = document.getElementById("reviewForm");
+    const submitButton = reviewForm.querySelector(".submit");
 
     stars.forEach(star => {
       star.addEventListener("click", () => {
         const value = Number(star.dataset.value);
-
         ratingInput.value = value;
 
         stars.forEach(item => {
@@ -228,18 +232,53 @@
       });
     });
 
-    document.getElementById("reviewForm")
-      .addEventListener("submit", function(event) {
-        event.preventDefault();
+    reviewForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
 
-        if (!ratingInput.value) {
-          alert("من فضلك اختر تقييمك بالنجوم");
-          return;
-        }
+      if (!ratingInput.value) {
+        alert("من فضلك اختر تقييمك بالنجوم");
+        return;
+      }
 
-        alert("الواجهة جاهزة، وسيتم تفعيل حفظ التقييمات في المرحلة القادمة.");
-      });
+      const data = {
+        name: document.getElementById("name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        comment: document.getElementById("comment").value.trim(),
+        rating: ratingInput.value
+      };
+
+      submitButton.disabled = true;
+      submitButton.textContent = "جاري إرسال التقييم...";
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(data)
+        });
+
+        alert("تم إرسال التقييم، شكرًا لمشاركتك ❤️");
+
+        reviewForm.reset();
+        ratingInput.value = "";
+
+        stars.forEach(star => {
+          star.classList.remove("active");
+        });
+
+      } catch (error) {
+        alert("تعذر إرسال التقييم. حاول مرة أخرى.");
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "إرسال التقييم";
+      }
+    });
   </script>
 
 </body>
 </html>
+
+              
