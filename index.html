@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -8,10 +7,7 @@
   <title>تقييم المطعم</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -23,35 +19,16 @@
       justify-content: center;
       align-items: center;
     }
-
-    .container {
-      width: 100%;
-      max-width: 480px;
-      text-align: center;
-    }
-
+    .container { width: 100%; max-width: 480px; text-align: center; }
     .logo {
-      width: 90px;
-      height: 90px;
+      width: 90px; height: 90px;
       border: 2px solid rgba(255,255,255,.6);
       border-radius: 50%;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 20px;
-      font-size: 35px;
+      display: grid; place-items: center;
+      margin: 0 auto 20px; font-size: 35px;
     }
-
-    h1 {
-      font-size: 29px;
-      margin-bottom: 10px;
-    }
-
-    .welcome {
-      color: #fff;
-      font-size: 17px;
-      margin-bottom: 28px;
-    }
-
+    h1 { font-size: 29px; margin-bottom: 10px; }
+    .welcome { color: #fff; font-size: 17px; margin-bottom: 28px; }
     .form-box {
       background: rgba(255,255,255,.09);
       border: 1px solid rgba(255,255,255,.25);
@@ -59,108 +36,46 @@
       padding: 25px 20px;
       text-align: right;
     }
-
-    .rating-title {
-      text-align: center;
-      font-size: 19px;
-      margin-bottom: 12px;
-    }
-
+    .rating-title { text-align: center; font-size: 19px; margin-bottom: 12px; }
     .stars {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      direction: ltr;
-      margin-bottom: 25px;
+      display: flex; justify-content: center;
+      gap: 12px; direction: ltr; margin-bottom: 25px;
     }
-
     .star {
-      font-size: 39px;
-      color: #aaa;
-      cursor: pointer;
-      border: none;
-      background: none;
-      padding: 0;
+      font-size: 39px; color: #aaa; cursor: pointer;
+      border: none; background: none; padding: 0;
     }
-
-    .star.active {
-      color: #FFD700;
-    }
-
-    label {
-      display: block;
-      font-size: 16px;
-      margin: 16px 0 8px;
-      font-weight: bold;
-    }
-
+    .star.active { color: #FFD700; }
+    label { display: block; font-size: 16px; margin: 16px 0 8px; font-weight: bold; }
     input, textarea {
-      width: 100%;
-      padding: 15px;
-      border-radius: 12px;
+      width: 100%; padding: 15px; border-radius: 12px;
       border: 1px solid rgba(255,255,255,.35);
       background: rgba(255,255,255,.12);
-      color: white;
-      font-size: 16px;
-      outline: none;
+      color: white; font-size: 16px; outline: none;
       font-family: Arial, sans-serif;
     }
-
-    input::placeholder, textarea::placeholder {
-      color: rgba(255,255,255,.65);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 100px;
-    }
-
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,.65); }
+    textarea { resize: vertical; min-height: 100px; }
     .submit {
-      width: 100%;
-      margin-top: 22px;
-      padding: 16px;
-      border: none;
-      border-radius: 14px;
-      background: white;
-      color: #031B4E;
-      font-size: 19px;
-      font-weight: bold;
-      cursor: pointer;
+      width: 100%; margin-top: 22px; padding: 16px;
+      border: none; border-radius: 14px;
+      background: white; color: #031B4E;
+      font-size: 19px; font-weight: bold; cursor: pointer;
     }
-
-    .submit:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
-
-    .footer {
-      margin-top: 22px;
-      font-size: 13px;
-      color: rgba(255,255,255,.7);
-    }
+    .submit:disabled { opacity: .6; cursor: wait; }
+    .footer { margin-top: 22px; font-size: 13px; color: rgba(255,255,255,.7); }
   </style>
 </head>
 
 <body>
-
   <main class="container">
-
     <div class="logo">★</div>
-
     <h1>رأيك يهمنا ❤️</h1>
-
-    <p class="welcome">
-      شاركنا تجربتك وساعدنا نكون أفضل
-    </p>
+    <p class="welcome">شاركنا تجربتك وساعدنا نكون أفضل</p>
 
     <section class="form-box">
-
       <form id="reviewForm">
-
-        <div class="rating-title">
-          قيّم تجربتك معنا
-        </div>
-
+        <div class="rating-title">قيّم تجربتك معنا</div>
         <div class="stars">
           <button type="button" class="star" data-value="1" aria-label="نجمة واحدة">★</button>
           <button type="button" class="star" data-value="2" aria-label="نجمتان">★</button>
@@ -169,45 +84,22 @@
           <button type="button" class="star" data-value="5" aria-label="خمس نجوم">★</button>
         </div>
 
-        <input type="hidden" id="rating" required>
+        <input type="hidden" id="rating" name="rating" required>
 
         <label for="name">الاسم</label>
-        <input
-          type="text"
-          id="name"
-          placeholder="اكتب اسمك"
-          autocomplete="name"
-          required
-        >
+        <input type="text" id="name" name="name" placeholder="اكتب اسمك" autocomplete="name" required>
 
         <label for="phone">رقم الموبايل</label>
-        <input
-          type="tel"
-          id="phone"
-          placeholder="01xxxxxxxxx"
-          inputmode="tel"
-          autocomplete="tel"
-          required
-        >
+        <input type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="tel" required>
 
         <label for="comment">رأيك أو اقتراحاتك (اختياري)</label>
-        <textarea
-          id="comment"
-          placeholder="اكتب رأيك هنا..."
-        ></textarea>
+        <textarea id="comment" name="comment" placeholder="اكتب رأيك هنا..."></textarea>
 
-        <button type="submit" class="submit">
-          إرسال التقييم
-        </button>
-
+        <button type="submit" class="submit">إرسال التقييم</button>
       </form>
-
     </section>
 
-    <p class="footer">
-      شكرًا لوقتك وثقتك بنا ❤️
-    </p>
-
+    <p class="footer">شكرًا لوقتك وثقتك بنا ❤️</p>
   </main>
 
   <script>
@@ -222,12 +114,8 @@
       star.addEventListener("click", () => {
         const value = Number(star.dataset.value);
         ratingInput.value = value;
-
         stars.forEach(item => {
-          item.classList.toggle(
-            "active",
-            Number(item.dataset.value) <= value
-          );
+          item.classList.toggle("active", Number(item.dataset.value) <= value);
         });
       });
     });
@@ -240,12 +128,7 @@
         return;
       }
 
-      const data = {
-        name: document.getElementById("name").value.trim(),
-        phone: document.getElementById("phone").value.trim(),
-        comment: document.getElementById("comment").value.trim(),
-        rating: ratingInput.value
-      };
+      const formData = new FormData(reviewForm);
 
       submitButton.disabled = true;
       submitButton.textContent = "جاري إرسال التقييم...";
@@ -254,20 +137,13 @@
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
-          body: JSON.stringify(data)
+          body: formData
         });
 
         alert("تم إرسال التقييم، شكرًا لمشاركتك ❤️");
-
         reviewForm.reset();
         ratingInput.value = "";
-
-        stars.forEach(star => {
-          star.classList.remove("active");
-        });
+        stars.forEach(star => star.classList.remove("active"));
 
       } catch (error) {
         alert("تعذر إرسال التقييم. حاول مرة أخرى.");
@@ -277,8 +153,5 @@
       }
     });
   </script>
-
 </body>
 </html>
-
-              
