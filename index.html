@@ -5,41 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#031B4E">
   <title>تقييم المطعم</title>
-
   <style>
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Arial, sans-serif;
-      background: #031B4E;
-      color: #fff;
-      padding: 25px 16px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      margin: 0; min-height: 100vh; font-family: Arial, sans-serif;
+      background: #031B4E; color: #fff; padding: 25px 16px;
+      display: flex; justify-content: center; align-items: center;
     }
     .container { width: 100%; max-width: 480px; text-align: center; }
     .logo {
-      width: 90px; height: 90px;
-      border: 2px solid rgba(255,255,255,.6);
-      border-radius: 50%;
-      display: grid; place-items: center;
+      width: 90px; height: 90px; border: 2px solid rgba(255,255,255,.6);
+      border-radius: 50%; display: grid; place-items: center;
       margin: 0 auto 20px; font-size: 35px;
     }
     h1 { font-size: 29px; margin-bottom: 10px; }
     .welcome { color: #fff; font-size: 17px; margin-bottom: 28px; }
     .form-box {
-      background: rgba(255,255,255,.09);
-      border: 1px solid rgba(255,255,255,.25);
-      border-radius: 24px;
-      padding: 25px 20px;
-      text-align: right;
+      background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.25);
+      border-radius: 24px; padding: 25px 20px; text-align: right;
     }
     .rating-title { text-align: center; font-size: 19px; margin-bottom: 12px; }
     .stars {
-      display: flex; justify-content: center;
-      gap: 12px; direction: ltr; margin-bottom: 25px;
+      display: flex; justify-content: center; gap: 12px;
+      direction: ltr; margin-bottom: 25px;
     }
     .star {
       font-size: 39px; color: #aaa; cursor: pointer;
@@ -49,24 +37,20 @@
     label { display: block; font-size: 16px; margin: 16px 0 8px; font-weight: bold; }
     input, textarea {
       width: 100%; padding: 15px; border-radius: 12px;
-      border: 1px solid rgba(255,255,255,.35);
-      background: rgba(255,255,255,.12);
-      color: white; font-size: 16px; outline: none;
-      font-family: Arial, sans-serif;
+      border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12);
+      color: white; font-size: 16px; outline: none; font-family: Arial, sans-serif;
     }
     input::placeholder, textarea::placeholder { color: rgba(255,255,255,.65); }
     textarea { resize: vertical; min-height: 100px; }
     .submit {
-      width: 100%; margin-top: 22px; padding: 16px;
-      border: none; border-radius: 14px;
-      background: white; color: #031B4E;
+      width: 100%; margin-top: 22px; padding: 16px; border: none;
+      border-radius: 14px; background: white; color: #031B4E;
       font-size: 19px; font-weight: bold; cursor: pointer;
     }
     .submit:disabled { opacity: .6; cursor: wait; }
     .footer { margin-top: 22px; font-size: 13px; color: rgba(255,255,255,.7); }
   </style>
 </head>
-
 <body>
   <main class="container">
     <div class="logo">★</div>
@@ -77,20 +61,20 @@
       <form id="reviewForm">
         <div class="rating-title">قيّم تجربتك معنا</div>
         <div class="stars">
-          <button type="button" class="star" data-value="1" aria-label="نجمة واحدة">★</button>
-          <button type="button" class="star" data-value="2" aria-label="نجمتان">★</button>
-          <button type="button" class="star" data-value="3" aria-label="ثلاث نجوم">★</button>
-          <button type="button" class="star" data-value="4" aria-label="أربع نجوم">★</button>
-          <button type="button" class="star" data-value="5" aria-label="خمس نجوم">★</button>
+          <button type="button" class="star" data-value="1">★</button>
+          <button type="button" class="star" data-value="2">★</button>
+          <button type="button" class="star" data-value="3">★</button>
+          <button type="button" class="star" data-value="4">★</button>
+          <button type="button" class="star" data-value="5">★</button>
         </div>
 
         <input type="hidden" id="rating" name="rating" required>
 
         <label for="name">الاسم</label>
-        <input type="text" id="name" name="name" placeholder="اكتب اسمك" autocomplete="name" required>
+        <input type="text" id="name" name="name" placeholder="اكتب اسمك" required>
 
         <label for="phone">رقم الموبايل</label>
-        <input type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="tel" required>
+        <input type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx" required>
 
         <label for="comment">رأيك أو اقتراحاتك (اختياري)</label>
         <textarea id="comment" name="comment" placeholder="اكتب رأيك هنا..."></textarea>
@@ -103,7 +87,7 @@
   </main>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxntq7w9U0qvtjB-QGCjUjxV5Afea7Ig8nIizkiveoYhZEJwqJAIRzU4meS9rBW9uBjxQ/exec";
+    const SCRIPT_URL = "https://google.com";
 
     const stars = document.querySelectorAll(".star");
     const ratingInput = document.getElementById("rating");
@@ -122,13 +106,16 @@
 
     reviewForm.addEventListener("submit", async function(event) {
       event.preventDefault();
-
       if (!ratingInput.value) {
         alert("من فضلك اختر تقييمك بالنجوم");
         return;
       }
 
-      const formData = new FormData(reviewForm);
+      const params = new URLSearchParams();
+      params.append("name", document.getElementById("name").value.trim());
+      params.append("phone", document.getElementById("phone").value.trim());
+      params.append("rating", ratingInput.value);
+      params.append("comment", document.getElementById("comment").value.trim());
 
       submitButton.disabled = true;
       submitButton.textContent = "جاري إرسال التقييم...";
@@ -137,14 +124,13 @@
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
-          body: formData
+          body: params
         });
 
         alert("تم إرسال التقييم، شكرًا لمشاركتك ❤️");
         reviewForm.reset();
         ratingInput.value = "";
         stars.forEach(star => star.classList.remove("active"));
-
       } catch (error) {
         alert("تعذر إرسال التقييم. حاول مرة أخرى.");
       } finally {
